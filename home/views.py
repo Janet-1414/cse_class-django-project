@@ -35,10 +35,10 @@ def contactsPage(request):
                 "text": telegram_message
             })
             if response.status_code == 200:
-                messages.success(request, "✅ Your message has been sent successfully!")
+                messages.success(request, " Your message has been sent successfully!")
             else:
-                messages.error(request, f"⚠️ Failed to notify admin. Telegram response: {response.text}")
+                messages.error(request, f" Failed to notify admin. Telegram response: {response.text}")
         except Exception as e:
-            messages.error(request, f"⚠️ Something went wrong: {e}")
+            messages.error(request, f" Something went wrong: {e}")
 
     return render(request, 'contacts.html')
